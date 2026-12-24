@@ -34,5 +34,3 @@ flutter run —dart-define-from-file=env.json
 Nada Mohamed El-Asasy
 - GitHub: [nada-elasasy](https://github.com/nada-elasasy)
 - LinkedIn: [Nada Mohamed](https://www.linkedin.com/in/nada-mohammed-174917388)
-=======
->>>>>>> d200a5c216968ae92ca6bebf9aebc972df986fa0
