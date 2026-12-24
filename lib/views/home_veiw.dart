@@ -57,7 +57,7 @@ class Newslistveiw extends StatelessWidget {
               SliverToBoxAdapter(
                 child: const SizedBox(height: 20),
               ),
-              NewsListViewBuilder(
+              NewsListVeiwBuilder(
                 category: 'general',
               ),
             ],

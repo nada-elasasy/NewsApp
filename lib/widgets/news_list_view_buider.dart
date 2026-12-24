@@ -3,51 +3,62 @@ import 'package:flutter/material.dart';
 import 'package:news_app_ui_setup/model/article_model.dart';
 import 'package:news_app_ui_setup/services/news_service.dart';
 import 'package:news_app_ui_setup/widgets/news_list_veiw.dart';
+import 'package:flutter/foundation.dart';
 
-class NewsListViewBuilder extends StatefulWidget {
-  const NewsListViewBuilder({super.key, required this.category});
-
+class NewsListVeiwBuilder extends StatefulWidget {
+  const NewsListVeiwBuilder({super.key, required this.category});
   final String category;
+
   @override
-  State<NewsListViewBuilder> createState() => _NewsListViewBuilderState();
+  State<NewsListVeiwBuilder> createState() => _NewsListVeiwBuilderState();
 }
 
-class _NewsListViewBuilderState extends State<NewsListViewBuilder> {
-  var future;
+class _NewsListVeiwBuilderState extends State<NewsListVeiwBuilder> {
+  late Future<List<ArticleModel>> future;
 
+  Future<List<ArticleModel>> load() =>
+      NewsService(Dio()).gettopheadlines(category: widget.category);
   @override
   void initState() {
     super.initState();
-    future = NewsService(Dio()).gettopheadlines(category: widget.category);
+    debugPrint('KEY length: ${NewsService.apiKey.length}');
+    future = load();
   }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<ArticleModel>>(
-        future: future,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return NewsListVeiw(articles: snapshot.data!);
-          } else if (snapshot.hasError) {
-            return const SliverToBoxAdapter(
-              child: Center(child: ErrorMessage()),
-            );
-          } else {
-            return const SliverToBoxAdapter(
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-        });
-  }
-}
-
-class ErrorMessage extends StatelessWidget {
-  const ErrorMessage({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text('oops! something went wrong');
+      future: future,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const SliverFillRemaining(
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (snapshot.hasError) {
+          debugPrint('News error: ${snapshot.error}');
+          return SliverFillRemaining(
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Could not load news. Check your connection.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        future = load();
+                      });
+                    },
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        return NewsListVeiw(articles: snapshot.data ?? []);
+      },
+    );
   }
 }

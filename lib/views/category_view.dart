@@ -8,7 +8,7 @@ class CategoryView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: CustomScrollView(slivers: [
-        NewsListViewBuilder(
+        NewsListVeiwBuilder(
           category: category,
         ),
       ]),

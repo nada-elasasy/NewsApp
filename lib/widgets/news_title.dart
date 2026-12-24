@@ -31,11 +31,11 @@ class NewsTitle extends StatelessWidget {
         const SizedBox(
           height: 12,
         ),
-        const Text(
-          'large title should be places in this place large large title should be places in this place large',
+        Text(
+          articleModel.title ?? 'Untitled',
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
+          style: const TextStyle(
             color: Colors.black,
             fontWeight: FontWeight.w500,
           ),
@@ -43,10 +43,11 @@ class NewsTitle extends StatelessWidget {
         const SizedBox(
           height: 8,
         ),
-        const Text(
-          'and here isthe descripition of the newsyou canlarge title should be places in this place large  ',
+        Text(
+          articleModel.subtitle ?? '',
           maxLines: 2,
-          style: TextStyle(color: Colors.grey, fontSize: 14),
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.grey, fontSize: 14),
         ),
       ],
     );

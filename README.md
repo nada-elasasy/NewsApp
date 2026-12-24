@@ -1,16 +1,35 @@
-# news_app_ui_setup
+# News App 📰
 
-A new Flutter project.
+A Flutter news app that shows the top US headlines by category, fetched from NewsAPI.
 
-## Getting Started
+## Features 🚀
+- 🗂️ Browse news by category: business, entertainment, general, health, science, sports and technology
+- 📰 News cards with image, title and description
+- ⏳ Loading indicator while articles are loading
+- ⚠️ Error message with a Retry button when a request fails
+- 🔐 API key kept out of the code and read from a local file
 
-This project is a starting point for a Flutter application.
+## Screenshots 📸
+<img src="screenshots/home.png" width="250"> <img src="screenshots/business.png" width="250"> <img src="screenshots/sports.png" width="250">
 
-A few resources to get you started if this is your first Flutter project:
+## Built With 🛠️
+- Flutter & Dart
+- Dio (HTTP requests)
+- NewsAPI
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Getting Started 💻
+1. Get a free API key from [newsapi.org](https://newsapi.org).
+2. Create a file named env.json in the project root:
+JSON
+{ "NEWS_API_KEY": "your_key_here" }
+3. Install and run:
+Shell
+git clone https://github.com/nada-elasasy/NewsApp
+cd NewsApp
+flutter pub get
+flutter run —dart-define-from-file=env.json
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Author ✍️
+Nada Mohamed El-Asasy
+- GitHub: [nada-elasasy](https://github.com/nada-elasasy)
+- LinkedIn: [Nada Mohamed](https://www.linkedin.com/in/nada-mohammed-174917388)

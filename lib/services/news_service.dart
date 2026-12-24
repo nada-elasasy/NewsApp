@@ -5,26 +5,18 @@ class NewsService {
   final Dio dio;
   NewsService(this.dio);
 
-  Future<List<ArticleModel>> gettopheadlines({required String category}) async {
-    return await Future.delayed(const Duration(seconds: 2), () async {
-      try {
-        Response response = await dio.get(
-            'https://newsapi.org/v2/top-headlines?apiKey=9fe35a74c1764043a90cfa6590518daa&country=us&category=$category');
-        Map<String, dynamic> jsonData = response.data;
-        List<dynamic> articles = jsonData['articles'];
+  static const String apiKey = String.fromEnvironment('NEWS_API_KEY');
 
-        List<ArticleModel> articleList = [];
-        for (var article in articles) {
-          ArticleModel articleModel = ArticleModel(
-              image: article['urlToImage'],
-              title: article['title'],
-              subtitle: article['description']);
-          articleList.add(articleModel);
-        }
-        return articleList;
-      } catch (e) {
-        return []; // TODO
-      }
-    });
+  Future<List<ArticleModel>> gettopheadlines({required String category}) async {
+    final response = await dio.get(
+      'https://newsapi.org/v2/top-headlines',
+      queryParameters: {
+        'apiKey': apiKey,
+        'country': 'us',
+        'category': category,
+      },
+    );
+    final List<dynamic> articles = response.data['articles'];
+    return articles.map((a) => ArticleModel.fromJson(a)).toList();
   }
 }
