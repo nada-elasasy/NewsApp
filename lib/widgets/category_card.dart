@@ -1,44 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:news_app_ui_setup/model/category_model.dart';
-import 'package:news_app_ui_setup/views/category_view.dart';
+import 'package:news_app/model/category_model.dart';
+import 'package:news_app/views/category_view.dart';
 
 class CategoryCard extends StatelessWidget {
   const CategoryCard({super.key, required this.category});
+
   final CategoryModel category;
+
+  String get _image => category.id == 'technology'
+      ? 'assets/technology.jpeg'
+      : 'assets/${category.id}.jpg';
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: GestureDetector(
-          onTap: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-              return CategoryView(
-                category: category.categoryname,
-              );
-            }));
-          },
-          behavior: HitTestBehavior.opaque,
-          child: Container(
-            height: 100,
-            width: 150,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              image: DecorationImage(
-                image: AssetImage(category.imageAsseturl),
-                fit: BoxFit.fill,
-              ),
-            ),
-            child: Center(
-              child: Text(
-                category.categoryname,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+      padding: const EdgeInsets.all(6),
+      child: GestureDetector(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => CategoryView(category: category),
+          ),
+        ),
+        child: Container(
+          width: 150,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            image: DecorationImage(
+              image: AssetImage(_image),
+              fit: BoxFit.cover,
+              colorFilter:
+                  const ColorFilter.mode(Colors.black38, BlendMode.darken),
             ),
           ),
-        ));
+          child: Text(
+            category.title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

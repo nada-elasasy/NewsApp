@@ -1,7 +1,5 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:news_app_ui_setup/services/news_service.dart';
-import 'package:news_app_ui_setup/views/home_veiw.dart';
+import 'package:news_app/views/home_view.dart';
 
 void main() {
   runApp(const NewsApp());
@@ -12,7 +10,11 @@ class NewsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-        debugShowCheckedModeBanner: false, home: HomeVeiw());
+    return MaterialApp(
+      title: 'NewsCloud',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.orange),
+      home: const HomeView(),
+    );
   }
 }

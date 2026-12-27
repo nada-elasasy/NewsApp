@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:news_app_ui_setup/model/article_model.dart';
+import 'package:news_app/model/article_model.dart';
 
 class NewsService {
   final Dio dio;
@@ -17,6 +17,8 @@ class NewsService {
       },
     );
     final List<dynamic> articles = response.data['articles'];
-    return articles.map((a) => ArticleModel.fromJson(a)).toList();
+    return articles.map((a) => ArticleModel.fromJson(a))
+        .where((a) => a.title != '[Removed]')
+        .toList();
   }
 }

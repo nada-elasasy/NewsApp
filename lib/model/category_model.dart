@@ -1,6 +1,8 @@
 class CategoryModel {
-  final String imageAsseturl;
-  final String categoryname;
+  /// Value sent to NewsAPI.
+  final String id;
 
-  CategoryModel({required this.imageAsseturl, required this.categoryname});
+  const CategoryModel(this.id);
+
+  String get title => '${id[0].toUpperCase()}${id.substring(1)}';
 }
