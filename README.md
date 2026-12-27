@@ -11,7 +11,7 @@
 
 <img src="screenshots/home.png" width="220" alt="Home" />
 <img src="screenshots/business.png" width="220" alt="Business" />
-<img src="screenshots/sports.png" width="220" alt="Sports" />
+<img src="screenshots/entertainment.png" width="220" alt="Entertainment" />
 
 </div>
 
