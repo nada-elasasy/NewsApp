@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:news_app_ui_setup/widgets/news_list_view_buider.dart';
+import 'package:news_app/model/category_model.dart';
+import 'package:news_app/widgets/news_list_view_builder.dart';
 
 class CategoryView extends StatelessWidget {
   const CategoryView({super.key, required this.category});
-  final String category;
+
+  final CategoryModel category;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(slivers: [
-        NewsListVeiwBuilder(
-          category: category,
-        ),
-      ]),
+      appBar: AppBar(centerTitle: true, title: Text(category.title)),
+      body: NewsListViewBuilder(category: category.id),
     );
   }
 }
